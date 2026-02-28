@@ -29,6 +29,7 @@
         <template #default="{ row }">
           <el-popconfirm v-if="row.role !== 'admin'"
             :title="`确定${row.status === 'active' ? '禁用' : '启用'}此用户？`"
+            confirm-button-text="确定" cancel-button-text="取消"
             @confirm="userStore.toggleUserStatus(row.id)">
             <template #reference>
               <el-button text :type="row.status === 'active' ? 'danger' : 'success'" size="small">

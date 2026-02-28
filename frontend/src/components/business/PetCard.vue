@@ -5,8 +5,8 @@
       <img :src="pet.image" :alt="pet.name" loading="lazy"
         @load="imgLoading = false" @error="imgLoading = false"
         :style="{ opacity: imgLoading ? 0 : 1 }" />
-      <span class="status-badge" :class="pet.status">
-        {{ statusMap[pet.status] }}
+      <span class="status-badge" :class="badgeClass">
+        {{ badgeText }}
       </span>
     </div>
     <div class="card-body">
@@ -28,17 +28,30 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import type { Pet } from '@/mock/data'
+import { useUserStore } from '@/stores/user'
+import { useAdoptionStore } from '@/stores/adoption'
 
-defineProps<{ pet: Pet }>()
+const props = defineProps<{ pet: Pet }>()
 const imgLoading = ref(true)
+
+const userStore = useUserStore()
+const adoptionStore = useAdoptionStore()
 
 const statusMap: Record<string, string> = {
   available: '可领养',
   adopted: '已领养',
   pending: '审核中',
 }
+
+const hasApplied = computed(() => {
+  if (!userStore.currentUser || props.pet.status !== 'available') return false
+  return adoptionStore.hasUserApplied(userStore.currentUser.id, props.pet.id)
+})
+
+const badgeClass = computed(() => hasApplied.value ? 'applied' : props.pet.status)
+const badgeText = computed(() => hasApplied.value ? '已申请' : statusMap[props.pet.status])
 </script>
 
 <style scoped lang="scss">
@@ -92,6 +105,7 @@ const statusMap: Record<string, string> = {
   &.available { background: var(--color-success); color: #fff; }
   &.adopted { background: var(--color-neutral-400); color: #fff; }
   &.pending { background: var(--color-warning); color: #fff; }
+  &.applied { background: var(--color-info); color: #fff; }
 }
 
 .card-body {

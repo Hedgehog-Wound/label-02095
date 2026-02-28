@@ -85,7 +85,7 @@ export const mockPets: Pet[] = [
   {
     id: 6, name: '阿福', species: '狗', breed: '拉布拉多', age: 4, gender: 'male',
     weight: 30, description: '训练有素的导盲犬退役，性格沉稳可靠。非常听话且温柔，适合各类家庭。',
-    image: 'https://images.unsplash.com/photo-1579213838058-20a9c1a018e0?w=600&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=600&h=400&fit=crop',
     status: 'adopted', healthStatus: '健康', vaccinated: true, sterilized: true, createdAt: '2025-10-05',
   },
   {

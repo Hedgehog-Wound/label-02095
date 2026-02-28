@@ -7,7 +7,7 @@
       </div>
       <nav class="sidebar-nav">
         <router-link v-for="item in menuItems" :key="item.path" :to="item.path"
-          class="sidebar-item" active-class="active" :class="{ active: isActive(item.path) }">
+          class="sidebar-item" :class="{ active: isActive(item.path) }">
           <el-icon :size="18"><component :is="item.icon" /></el-icon>
           <span>{{ item.label }}</span>
         </router-link>
@@ -34,7 +34,7 @@
       </header>
       <main class="admin-main">
         <router-view v-slot="{ Component, route }">
-          <transition name="page" mode="out-in">
+          <transition name="admin-fade">
             <component :is="Component" :key="route.path" />
           </transition>
         </router-view>
@@ -190,5 +190,18 @@ function handleLogout() {
 
 .admin-main {
   padding: var(--space-6) var(--space-8);
+}
+
+.admin-fade-enter-active {
+  transition: opacity 0.18s ease;
+}
+.admin-fade-leave-active {
+  transition: opacity 0.12s ease;
+  position: absolute;
+  width: 100%;
+}
+.admin-fade-enter-from,
+.admin-fade-leave-to {
+  opacity: 0;
 }
 </style>

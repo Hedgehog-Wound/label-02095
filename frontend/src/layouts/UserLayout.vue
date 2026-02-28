@@ -7,8 +7,8 @@
           <span class="logo-text">PetHome</span>
         </router-link>
         <nav class="nav-links">
-          <router-link to="/" class="nav-item" active-class="active">首页</router-link>
-          <router-link to="/pets" class="nav-item" active-class="active">领养宠物</router-link>
+          <router-link to="/" class="nav-item" :class="{ active: route.path === '/' }">首页</router-link>
+          <router-link to="/pets" class="nav-item" :class="{ active: route.path.startsWith('/pets') }">领养宠物</router-link>
         </nav>
         <div class="header-actions">
           <template v-if="userStore.isLoggedIn">
@@ -39,11 +39,12 @@
 
 <script setup lang="ts">
 import { useUserStore } from '@/stores/user'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 
 const userStore = useUserStore()
 const router = useRouter()
+const route = useRoute()
 
 function handleLogout() {
   userStore.logout()

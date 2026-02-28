@@ -9,7 +9,7 @@
             <el-button type="primary" size="large" @click="$router.push('/pets')">
               <el-icon><Search /></el-icon>浏览宠物
             </el-button>
-            <el-button size="large" plain @click="$router.push('/login')">了解更多</el-button>
+            <el-button size="large" plain @click="$router.push(userStore.isLoggedIn ? '/pets' : '/login')">了解更多</el-button>
           </div>
           <div class="hero-stats">
             <div class="stat-item">
@@ -71,9 +71,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { usePetStore } from '@/stores/pet'
+import { useUserStore } from '@/stores/user'
 import PetCard from '@/components/business/PetCard.vue'
 
 const petStore = usePetStore()
+const userStore = useUserStore()
 const featuredPets = computed(() => petStore.availablePets.slice(0, 4))
 
 const steps = [

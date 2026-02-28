@@ -38,12 +38,12 @@
       <el-table-column label="操作" width="160" fixed="right">
         <template #default="{ row }">
           <template v-if="row.status === 'pending'">
-            <el-popconfirm title="确定通过此领养申请？" @confirm="handleApprove(row.id)">
+            <el-popconfirm title="确定通过此领养申请？" confirm-button-text="确定" cancel-button-text="取消" @confirm="handleApprove(row.id)">
               <template #reference>
                 <el-button text type="success" size="small">通过</el-button>
               </template>
             </el-popconfirm>
-            <el-popconfirm title="确定拒绝此领养申请？" @confirm="handleReject(row.id)">
+            <el-popconfirm title="确定拒绝此领养申请？" confirm-button-text="确定" cancel-button-text="取消" @confirm="handleReject(row.id)">
               <template #reference>
                 <el-button text type="danger" size="small">拒绝</el-button>
               </template>

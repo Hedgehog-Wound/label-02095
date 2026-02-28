@@ -72,7 +72,7 @@
               <el-input v-model="form.confirmPassword" type="password" prefix-icon="Lock" size="large" show-password />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" size="large" :loading="loading" class="register-btn" @click="handleRegister">
+              <el-button type="primary" size="large" native-type="button" :loading="loading" class="register-btn" @click="handleRegister">
                 注册
               </el-button>
             </el-form-item>

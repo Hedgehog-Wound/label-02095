@@ -7,36 +7,41 @@
       </el-button>
     </div>
 
-    <el-table :data="filteredPets" stripe class="animate-fade-in-up stagger-1" style="width: 100%">
-      <el-table-column label="照片" width="80">
+    <el-table :data="filteredPets" stripe border class="animate-fade-in-up stagger-1" style="width: 100%">
+      <el-table-column label="照片" width="72" align="center">
         <template #default="{ row }">
-          <el-avatar :size="48" :src="row.image" shape="square" />
+          <el-avatar :size="44" :src="row.image" shape="square" />
         </template>
       </el-table-column>
-      <el-table-column prop="name" label="名称" width="100" />
-      <el-table-column prop="species" label="物种" width="80" />
-      <el-table-column prop="breed" label="品种" width="140" />
-      <el-table-column prop="age" label="年龄" width="70">
+      <el-table-column prop="name" label="名称" width="90" />
+      <el-table-column prop="species" label="物种" width="70" align="center" />
+      <el-table-column prop="breed" label="品种" min-width="120" show-overflow-tooltip />
+      <el-table-column prop="description" label="简介" min-width="160" show-overflow-tooltip>
+        <template #default="{ row }">
+          <span class="desc-text">{{ row.description }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column prop="age" label="年龄" width="70" align="center">
         <template #default="{ row }">{{ row.age }}岁</template>
       </el-table-column>
-      <el-table-column prop="gender" label="性别" width="70">
+      <el-table-column prop="gender" label="性别" width="60" align="center">
         <template #default="{ row }">{{ row.gender === 'male' ? '公' : '母' }}</template>
       </el-table-column>
-      <el-table-column label="状态" width="100">
+      <el-table-column label="状态" width="90" align="center">
         <template #default="{ row }">
           <el-tag :type="statusType(row.status)" size="small">{{ statusLabel(row.status) }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="疫苗" width="80">
+      <el-table-column label="疫苗" width="64" align="center">
         <template #default="{ row }">
           <el-icon v-if="row.vaccinated" color="var(--color-success)"><CircleCheckFilled /></el-icon>
           <el-icon v-else color="var(--color-neutral-400)"><CircleCloseFilled /></el-icon>
         </template>
       </el-table-column>
-      <el-table-column label="操作" width="160" fixed="right">
+      <el-table-column label="操作" width="140" fixed="right" align="center">
         <template #default="{ row }">
           <el-button text type="primary" size="small" @click="openDialog(row)">编辑</el-button>
-          <el-popconfirm title="确定要删除此宠物吗？" @confirm="handleDelete(row.id)">
+          <el-popconfirm title="确定要删除此宠物吗？" confirm-button-text="确定" cancel-button-text="取消" @confirm="handleDelete(row.id)">
             <template #reference>
               <el-button text type="danger" size="small">删除</el-button>
             </template>
@@ -178,5 +183,9 @@ function handleDelete(id: number) {
     margin-bottom: var(--space-6);
   }
   .toolbar-search { width: 280px; }
+  .desc-text {
+    font-size: var(--text-xs);
+    color: var(--color-neutral-500);
+  }
 }
 </style>
