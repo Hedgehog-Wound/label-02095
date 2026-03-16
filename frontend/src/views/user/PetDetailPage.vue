@@ -56,7 +56,11 @@
               type="primary" size="large" :disabled="hasApplied" @click="showAdoptDialog = true">
               {{ hasApplied ? '已提交申请' : '申请领养' }}
             </el-button>
-            <el-button v-else-if="!userStore.isLoggedIn" type="primary" size="large"
+            <el-button v-else-if="pet.status === 'available' && userStore.isLoggedIn && userStore.isAdmin"
+              type="primary" size="large" disabled>
+              管理员账号无法申请领养
+            </el-button>
+            <el-button v-else-if="pet.status === 'available' && !userStore.isLoggedIn" type="primary" size="large"
               @click="$router.push(`/login?redirect=/pets/${pet.id}`)">
               登录后申请领养
             </el-button>
