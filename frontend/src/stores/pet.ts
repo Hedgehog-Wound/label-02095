@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { mockPets, type Pet } from '@/mock/data'
 import { useUserStore } from './user'
+import { useAdoptionStore } from './adoption'
 
 export const usePetStore = defineStore('pet', () => {
   const pets = ref<Pet[]>([...mockPets])
@@ -44,8 +45,25 @@ export const usePetStore = defineStore('pet', () => {
   function deletePet(id: number) {
     const pet = pets.value.find(p => p.id === id)
     if (pet) {
-      pets.value = pets.value.filter(p => p.id !== id)
+      const adoptionStore = useAdoptionStore()
       const userStore = useUserStore()
+      
+      adoptionStore.adoptions.forEach(adoption => {
+        if (adoption.petId === id && adoption.status === 'pending') {
+          adoption.status = 'rejected'
+          adoption.remark = '宠物已被删除'
+          adoption.updatedAt = new Date().toISOString().split('T')[0]
+          
+          if (userStore.currentUser) {
+            const applicant = userStore.users.find(u => u.id === adoption.userId)
+            if (applicant) {
+              userStore.addLog(userStore.currentUser, '审批', '领养申请', `自动打回用户${applicant.nickname}的领养申请（${pet.name}）：宠物已被删除`)
+            }
+          }
+        }
+      })
+      
+      pets.value = pets.value.filter(p => p.id !== id)
       if (userStore.currentUser) {
         userStore.addLog(userStore.currentUser, '删除', '宠物', `删除宠物：${pet.name}`)
       }
