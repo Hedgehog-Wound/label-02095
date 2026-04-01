@@ -34,6 +34,7 @@ export interface Adoption {
   petId: number
   status: 'pending' | 'approved' | 'rejected'
   reason: string
+  rejectRemark: string
   phone: string
   address: string
   experience: string
@@ -127,22 +128,22 @@ export const mockUsers: User[] = [
 
 export const mockAdoptions: Adoption[] = [
   { id: 1, userId: 2, petId: 3, status: 'pending', reason: '我非常喜欢金毛犬，家里有大院子适合它奔跑。',
-    phone: '13900139000', address: '北京市朝阳区幸福小区', experience: '养过一只泰迪3年',
+    rejectRemark: '', phone: '13900139000', address: '北京市朝阳区幸福小区', experience: '养过一只泰迪3年',
     createdAt: '2026-02-10', updatedAt: '2026-02-10' },
   { id: 2, userId: 3, petId: 1, status: 'pending', reason: '想养一只橘猫作伴，工作之余需要一个毛茸茸的朋友。',
-    phone: '13700137000', address: '上海市浦东新区阳光花园', experience: '第一次养宠物',
+    rejectRemark: '', phone: '13700137000', address: '上海市浦东新区阳光花园', experience: '第一次养宠物',
     createdAt: '2026-02-08', updatedAt: '2026-02-08' },
   { id: 3, userId: 2, petId: 6, status: 'approved', reason: '家里有老人需要陪伴，拉布拉多很适合。',
-    phone: '13900139000', address: '北京市朝阳区幸福小区', experience: '养过一只泰迪3年',
+    rejectRemark: '', phone: '13900139000', address: '北京市朝阳区幸福小区', experience: '养过一只泰迪3年',
     createdAt: '2026-01-15', updatedAt: '2026-01-20' },
   { id: 4, userId: 3, petId: 5, status: 'rejected', reason: '想给孩子一只兔子作为生日礼物。',
-    phone: '13700137000', address: '上海市浦东新区阳光花园', experience: '没有养宠物经验',
+    rejectRemark: '', phone: '13700137000', address: '上海市浦东新区阳光花园', experience: '没有养宠物经验',
     createdAt: '2026-01-22', updatedAt: '2026-01-25' },
   { id: 5, userId: 4, petId: 4, status: 'pending', reason: '柯基太可爱了，一直想养一只。',
-    phone: '13600136000', address: '广州市天河区星光大道', experience: '养过猫2年',
+    rejectRemark: '', phone: '13600136000', address: '广州市天河区星光大道', experience: '养过猫2年',
     createdAt: '2026-02-12', updatedAt: '2026-02-12' },
   { id: 6, userId: 2, petId: 7, status: 'pending', reason: '布偶猫是我最喜欢的品种。',
-    phone: '13900139000', address: '北京市朝阳区幸福小区', experience: '养过一只泰迪3年',
+    rejectRemark: '', phone: '13900139000', address: '北京市朝阳区幸福小区', experience: '养过一只泰迪3年',
     createdAt: '2026-02-15', updatedAt: '2026-02-15' },
 ]
 
