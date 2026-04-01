@@ -37,6 +37,7 @@ export interface Adoption {
   phone: string
   address: string
   experience: string
+  remark?: string
   createdAt: string
   updatedAt: string
 }

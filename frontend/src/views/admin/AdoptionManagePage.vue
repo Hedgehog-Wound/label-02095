@@ -30,6 +30,7 @@
       <el-table-column prop="experience" label="养宠经验" width="140" show-overflow-tooltip />
       <el-table-column prop="phone" label="电话" width="130" />
       <el-table-column prop="createdAt" label="申请时间" width="120" />
+      <el-table-column prop="remark" label="备注" width="140" show-overflow-tooltip />
       <el-table-column label="状态" width="100">
         <template #default="{ row }">
           <el-tag :type="tagType(row.status)" size="small">{{ statusMap[row.status] }}</el-tag>
