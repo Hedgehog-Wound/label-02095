@@ -11,12 +11,13 @@ export const useAdoptionStore = defineStore('adoption', () => {
   const approvedCount = computed(() => adoptions.value.filter(a => a.status === 'approved').length)
   const rejectedCount = computed(() => adoptions.value.filter(a => a.status === 'rejected').length)
 
-  function submitAdoption(data: Omit<Adoption, 'id' | 'status' | 'createdAt' | 'updatedAt'>) {
+  function submitAdoption(data: Omit<Adoption, 'id' | 'status' | 'remark' | 'createdAt' | 'updatedAt'>) {
     const now = new Date().toISOString().split('T')[0]
     const newAdoption: Adoption = {
       ...data,
       id: Math.max(...adoptions.value.map(a => a.id), 0) + 1,
       status: 'pending',
+      remark: '',
       createdAt: now,
       updatedAt: now,
     }
@@ -46,10 +47,11 @@ export const useAdoptionStore = defineStore('adoption', () => {
     }
   }
 
-  function rejectAdoption(id: number) {
+  function rejectAdoption(id: number, remark: string = '') {
     const adoption = adoptions.value.find(a => a.id === id)
     if (adoption) {
       adoption.status = 'rejected'
+      adoption.remark = remark
       adoption.updatedAt = new Date().toISOString().split('T')[0]
       const userStore = useUserStore()
       const petStore = usePetStore()
@@ -59,6 +61,25 @@ export const useAdoptionStore = defineStore('adoption', () => {
         userStore.addLog(userStore.currentUser, '审批', '领养申请', `拒绝用户${applicant.nickname}的领养申请（${pet.name}）`)
       }
     }
+  }
+
+  function rejectAdoptionsByPetId(petId: number, remark: string = '') {
+    const petStore = usePetStore()
+    const userStore = useUserStore()
+    const pet = petStore.getPetById(petId)
+    const affectedAdoptions = adoptions.value.filter(a => a.petId === petId && a.status === 'pending')
+    
+    affectedAdoptions.forEach(adoption => {
+      adoption.status = 'rejected'
+      adoption.remark = remark
+      adoption.updatedAt = new Date().toISOString().split('T')[0]
+      const applicant = userStore.users.find(u => u.id === adoption.userId)
+      if (userStore.currentUser && pet && applicant) {
+        userStore.addLog(userStore.currentUser, '系统', '领养申请', `宠物${pet.name}被删除，自动打回用户${applicant.nickname}的领养申请`)
+      }
+    })
+    
+    return affectedAdoptions.length
   }
 
   function getAdoptionsByUser(userId: number) {
@@ -71,7 +92,7 @@ export const useAdoptionStore = defineStore('adoption', () => {
 
   return {
     adoptions, pendingCount, approvedCount, rejectedCount,
-    submitAdoption, approveAdoption, rejectAdoption,
+    submitAdoption, approveAdoption, rejectAdoption, rejectAdoptionsByPetId,
     getAdoptionsByUser, hasUserApplied,
   }
 })

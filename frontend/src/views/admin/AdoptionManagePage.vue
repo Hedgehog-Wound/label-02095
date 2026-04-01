@@ -35,6 +35,11 @@
           <el-tag :type="tagType(row.status)" size="small">{{ statusMap[row.status] }}</el-tag>
         </template>
       </el-table-column>
+      <el-table-column label="备注" width="180" show-overflow-tooltip>
+        <template #default="{ row }">
+          <span class="text-muted">{{ row.remark || '-' }}</span>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" width="160" fixed="right">
         <template #default="{ row }">
           <template v-if="row.status === 'pending'">

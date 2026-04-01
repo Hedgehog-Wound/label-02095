@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { mockPets, type Pet } from '@/mock/data'
 import { useUserStore } from './user'
+import { useAdoptionStore } from './adoption'
 
 export const usePetStore = defineStore('pet', () => {
   const pets = ref<Pet[]>([...mockPets])
@@ -44,6 +45,8 @@ export const usePetStore = defineStore('pet', () => {
   function deletePet(id: number) {
     const pet = pets.value.find(p => p.id === id)
     if (pet) {
+      const adoptionStore = useAdoptionStore()
+      adoptionStore.rejectAdoptionsByPetId(id, '宠物已被删除')
       pets.value = pets.value.filter(p => p.id !== id)
       const userStore = useUserStore()
       if (userStore.currentUser) {
